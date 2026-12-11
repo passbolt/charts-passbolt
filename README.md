@@ -116,6 +116,14 @@ helm delete my-release
 The above command deletes all the kubernetes components associated with the
 chart and deletes the release.
 
+Some resources are created as Helm hooks, and `helm uninstall` does not delete
+hooks. They stay in the namespace until you remove them: the `<fullname>-sec-env`
+(database credentials), `<fullname>-sec-gpg` (server GPG private key),
+`<fullname>-sec-jwt` (JWT private key) and `<fullname>-sec-redis-proxy` Secrets,
+the `<fullname>-cm-env` ConfigMap, the ServiceAccounts, Roles and RoleBindings
+used to create the keys, and the `create-gpg-keys` and `create-jwt-keys` Jobs.
+Back up the GPG and JWT keys first if you plan to reuse the database.
+
 ## Requirements
 
 | Repository | Name | Version |
