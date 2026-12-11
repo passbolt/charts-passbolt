@@ -5,6 +5,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased](https://github.com/passbolt/charts-passbolt/compare/2.2.1...HEAD)
 
+### Added
+
+- `cronJobEmail.nodeSelector`, `cronJobEmail.affinity` and `cronJobEmail.tolerations` to schedule the email cron job pods ([#126](https://github.com/passbolt/charts-passbolt/issues/126)).
+
 ## [2.2.1] - 2026-10-21
 
 ### Changed
