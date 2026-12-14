@@ -30,4 +30,4 @@ helm package "."
 
 helm repo add "$REPO_NAME" "gs://$REPO_URL"
 
-helm gcs push "$CHART_NAME"-*.tgz "$REPO_NAME" --public --publicUrl "https://$REPO_URL"
+helm gcs push "$CHART_NAME"-*.tgz "$REPO_NAME" --publicUrl "https://$REPO_URL"
