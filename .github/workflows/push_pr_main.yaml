@@ -23,7 +23,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Helm
-        uses: ./.github/actions/setup_helm
+        uses: $/.github/actions/setup_helm
 
       - name: Run linter
         run: bash run_tests.sh --lint
@@ -38,7 +38,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup Helm
-        uses: ./.github/actions/setup_helm
+        uses: $/.github/actions/setup_helm
 
       - name: Install Helm unit test plugin
         run: helm plugin install https://github.com/helm-unittest/helm-unittest.git --version 1.0.3
