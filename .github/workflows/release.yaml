@@ -5,12 +5,17 @@ on:
     tags:
       - "[0-9]+.[0-9]+.[0-9]+"
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Create release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+        with:
+          persist-credentials: false
       - env:
           GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
         name: Create Release
