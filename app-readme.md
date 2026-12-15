@@ -338,6 +338,15 @@ We rely on [helm unitttest](https://github.com/helm-unittest/helm-unittest) fram
 The integration tests code is under the `tests/integration`. There are a list of tools that are required locally to run the integration tests ([kind](https://github.com/kubernetes-sigs/kind), [helm](https://github.com/helm/helm), [kubectl](https://kubernetes.io/docs/tasks/tools/#kubectl), [mkcert](https://github.com/FiloSottile/mkcert) and [passbolt go cli](https://github.com/passbolt/go-passbolt-cli))
 and they will be downloaded during the tests execution if they are not installed in the system. Even though, there is a cleaning step that runs at the end of the execution to clean the directory.
 
+## Updating the GitHub Actions workflows
+
+The actions used by the workflows are locked in `.github/workflows/actions.lock`, GitHub's [workflow dependency lockfile](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles). After adding or changing a `uses:` line, regenerate it with the `gh-actions-lock` extension of the GitHub CLI and commit it with the change:
+
+```bash
+gh extension install github/gh-actions-lock
+gh actions-lock
+```
+
 ## Updating README.md
 
 We rely on the [helm-docs](https://github.com/norwoodj/helm-docs) helm plugin and [mdformat](https://github.com/executablebooks/mdformat) with [mdformat-tables](https://github.com/executablebooks/mdformat-tables) to generate and format the README.md on each release
