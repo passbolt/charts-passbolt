@@ -9,6 +9,9 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   lint:
     name: Lint
@@ -16,9 +19,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Helm
-        uses: ./.github/actions/setup_helm
+        uses: $/.github/actions/setup_helm
 
       - name: Run linter
         run: bash run_tests.sh --lint
@@ -29,9 +34,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Helm
-        uses: ./.github/actions/setup_helm
+        uses: $/.github/actions/setup_helm
 
       - name: Install Helm unit test plugin
         run: helm plugin install https://github.com/helm-unittest/helm-unittest.git --version 1.0.3
@@ -45,6 +52,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Run integration tests
         run: bash run_tests.sh --integration
@@ -55,6 +64,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Run integration tests
         run: bash run_tests.sh --integration -p http
@@ -65,6 +76,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Run integration tests
         run: ROOTLESS=true bash run_tests.sh --integration
@@ -75,6 +88,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Run integration tests
         run: bash run_tests.sh --integration -d postgresql
@@ -85,6 +100,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Run integration tests
         run: ROOTLESS=true bash run_tests.sh --integration -d postgresql
