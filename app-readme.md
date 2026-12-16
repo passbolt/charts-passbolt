@@ -159,7 +159,10 @@ chart and deletes the release.
 | autoscaling.maxReplicas | int | `100` | Configure autoscaling maximum replicas |
 | autoscaling.minReplicas | int | `1` | Configure autoscaling minimum replicas |
 | autoscaling.targetCPUUtilizationPercentage | int | `80` | Configure autoscaling target CPU uptilization percentage |
-| cronJobEmail | object | `{"enabled":true,"extraPodLabels":{},"schedule":"* * * * *"}` | Enable email cron |
+| cronJobEmail | object | `{"affinity":{},"enabled":true,"extraPodLabels":{},"nodeSelector":{},"schedule":"* * * * *","tolerations":[]}` | Enable email cron |
+| cronJobEmail.affinity | object | `{}` | Configure email cron job affinity |
+| cronJobEmail.nodeSelector | object | `{}` | Configure email cron job nodeSelector |
+| cronJobEmail.tolerations | list | `[]` | Configure email cron job tolerations |
 | extraVolumeMounts | list | `[]` | Add additional volume mounts, e.g. for overwriting config files |
 | extraVolumes | list | `[]` | Add additional volumes, e.g. for overwriting config files |
 | fullnameOverride | string | `""` | Value to override the whole fullName |

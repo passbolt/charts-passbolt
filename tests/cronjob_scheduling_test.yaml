@@ -1,0 +1,48 @@
+---
+suite: cronjob scheduling
+release:
+  name: test
+values:
+  - values-test.yaml
+tests:
+  - it: should not set scheduling fields by default
+    templates:
+      - cronjob-proc-email.yaml
+    asserts:
+      - notExists:
+          path: spec.jobTemplate.spec.template.spec.nodeSelector
+      - notExists:
+          path: spec.jobTemplate.spec.template.spec.affinity
+      - notExists:
+          path: spec.jobTemplate.spec.template.spec.tolerations
+  - it: should set nodeSelector, affinity and tolerations from cronJobEmail
+    templates:
+      - cronjob-proc-email.yaml
+    set:
+      cronJobEmail.nodeSelector:
+        kubernetes.io/os: linux
+      cronJobEmail.tolerations:
+        - key: dedicated
+          operator: Equal
+          value: passbolt
+          effect: NoSchedule
+      cronJobEmail.affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/arch
+                    operator: In
+                    values:
+                      - amd64
+    asserts:
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.nodeSelector
+          value:
+            kubernetes.io/os: linux
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.tolerations[0].key
+          value: dedicated
+      - equal:
+          path: spec.jobTemplate.spec.template.spec.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms[0].matchExpressions[0].values[0]
+          value: amd64

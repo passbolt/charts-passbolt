@@ -193,6 +193,12 @@ cronJobEmail:
   enabled: true
   schedule: "* * * * *"
   extraPodLabels: {}
+  # -- Configure email cron job nodeSelector
+  nodeSelector: {}
+  # -- Configure email cron job tolerations
+  tolerations: []
+  # -- Configure email cron job affinity
+  affinity: {}
 
 ## Passbolt environment parameters
 
