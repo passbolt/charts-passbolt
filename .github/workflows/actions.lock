@@ -3,6 +3,9 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/plumber.yaml':
+        - 'actions/checkout@v4'
+        - 'getplumber/plumber@v0.7.38'
     '.github/workflows/push_pr_main.yaml':
         - 'actions/checkout@v4'
         - 'azure/setup-helm@v3'
@@ -19,8 +22,26 @@ dependencies:
         commit: 'sha1-11d5960a326750d5838078e36cf38b85af677262'
         owner_id: 44036562
         repo_id: 197814629
+    'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9':
+        ref: 'v7.0.2'
+        commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
+        owner_id: 44036562
+        repo_id: 192625955
     'azure/setup-helm@v3':
         ref: 'v3'
         commit: 'sha1-5119fcb9089d432beecbf79bb2c7915207344b78'
         owner_id: 6844498
         repo_id: 210310251
+    'getplumber/plumber@v0.7.38':
+        ref: 'v0.7.38'
+        commit: 'sha1-5af465042dd0f62daaecc670b7cae4c32100179e'
+        owner_id: 255179076
+        repo_id: 1137327132
+        uses:
+            - 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9'
+            - 'github/codeql-action@915412ff23e8b7659517e607487dbeae018f2934'
+    'github/codeql-action@915412ff23e8b7659517e607487dbeae018f2934':
+        ref: 'v4.39.5'
+        commit: 'sha1-915412ff23e8b7659517e607487dbeae018f2934'
+        owner_id: 9919
+        repo_id: 259445878
