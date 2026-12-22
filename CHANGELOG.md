@@ -5,6 +5,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased](https://github.com/passbolt/charts-passbolt/compare/2.2.1...HEAD)
 
+### Added
+
+- `cronJobEmail.extraVolumes` and `cronJobEmail.extraVolumeMounts` to mount files such as a database CA certificate in the email cron job ([#107](https://github.com/passbolt/charts-passbolt/issues/107)).
+
 ## [2.2.1] - 2026-10-21
 
 ### Changed
