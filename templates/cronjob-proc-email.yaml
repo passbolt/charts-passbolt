@@ -64,6 +64,9 @@ spec:
                 - name: sec-gpg
                   mountPath: {{ .Values.gpgPath }}
                   readOnly: true
+                {{- with .Values.cronJobEmail.extraVolumeMounts }}
+                {{- toYaml . | nindent 16 }}
+                {{- end }}
             {{- if .Values.app.cache.redis.sentinelProxy.enabled }}
             - name: redisproxy
               image: {{ include "passbolt.image" (dict "imageRoot" .Values.app.cache.redis.sentinelProxy.image "global" .Values.global) }}
@@ -108,4 +111,7 @@ spec:
               secret:
                 secretName: {{ $Name }}-sec-redis-proxy
             {{- end -}}
+            {{- with .Values.cronJobEmail.extraVolumes }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
 {{- end -}}

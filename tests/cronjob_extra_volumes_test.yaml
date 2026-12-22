@@ -1,0 +1,144 @@
+---
+suite: cronjob extra volumes
+release:
+  name: test
+values:
+  - values-test.yaml
+tests:
+  - it: should only mount the default volumes when no extra volumes are set
+    templates:
+      - cronjob-proc-email.yaml
+    asserts:
+      - lengthEqual:
+          path: spec.jobTemplate.spec.template.spec.volumes
+          count: 3
+      - lengthEqual:
+          path: spec.jobTemplate.spec.template.spec.containers[0].volumeMounts
+          count: 2
+
+  - it: should add extra volumes when the redis proxy sidecar is disabled
+    templates:
+      - cronjob-proc-email.yaml
+    set:
+      app.cache.redis.sentinelProxy.enabled: false
+      cronJobEmail.extraVolumes:
+        - name: db-ca
+          secret:
+            secretName: db-ca
+      cronJobEmail.extraVolumeMounts:
+        - name: db-ca
+          mountPath: /etc/ssl/db
+    asserts:
+      - lengthEqual:
+          path: spec.jobTemplate.spec.template.spec.volumes
+          count: 3
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.volumes
+          content:
+            name: db-ca
+            secret:
+              secretName: db-ca
+          count: 1
+      - lengthEqual:
+          path: spec.jobTemplate.spec.template.spec.containers
+          count: 1
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].volumeMounts
+          content:
+            name: db-ca
+            mountPath: /etc/ssl/db
+          count: 1
+
+  - it: should add extra volumes and mount them in the proc-email container
+    templates:
+      - cronjob-proc-email.yaml
+    set:
+      passboltEnv.plain.DATASOURCES_DEFAULT_SSL_CA: /etc/ssl/db/ca.crt
+      cronJobEmail.extraVolumes:
+        - name: db-ca
+          secret:
+            secretName: db-ca
+      cronJobEmail.extraVolumeMounts:
+        - name: db-ca
+          mountPath: /etc/ssl/db
+          readOnly: true
+    asserts:
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.volumes
+          content:
+            name: db-ca
+            secret:
+              secretName: db-ca
+          count: 1
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].volumeMounts
+          content:
+            name: db-ca
+            mountPath: /etc/ssl/db
+            readOnly: true
+          count: 1
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].volumeMounts
+          content:
+            name: sec-gpg
+            mountPath: /etc/passbolt/gpg
+            readOnly: true
+          count: 1
+
+  - it: should keep the extra volumes next to the redis proxy secret volume
+    templates:
+      - cronjob-proc-email.yaml
+    set:
+      app.cache.redis.sentinelProxy.enabled: true
+      cronJobEmail.extraVolumes:
+        - name: db-ca
+          secret:
+            secretName: db-ca
+      cronJobEmail.extraVolumeMounts:
+        - name: db-ca
+          mountPath: /etc/ssl/db
+    asserts:
+      - lengthEqual:
+          path: spec.jobTemplate.spec.template.spec.volumes
+          count: 4
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.volumes
+          content:
+            name: sec-redis-proxy
+            secret:
+              secretName: test-passbolt-sec-redis-proxy
+          count: 1
+      - contains:
+          path: spec.jobTemplate.spec.template.spec.volumes
+          content:
+            name: db-ca
+            secret:
+              secretName: db-ca
+          count: 1
+      - notContains:
+          path: spec.jobTemplate.spec.template.spec.containers[1].volumeMounts
+          content:
+            name: db-ca
+            mountPath: /etc/ssl/db
+
+  - it: should not add the deployment extra volumes to the cron job
+    templates:
+      - cronjob-proc-email.yaml
+    set:
+      extraVolumes:
+        - name: deployment-only
+          emptyDir: {}
+      extraVolumeMounts:
+        - name: deployment-only
+          mountPath: /deployment-only
+    asserts:
+      - notContains:
+          path: spec.jobTemplate.spec.template.spec.volumes
+          content:
+            name: deployment-only
+            emptyDir: {}
+      - notContains:
+          path: spec.jobTemplate.spec.template.spec.containers[0].volumeMounts
+          content:
+            name: deployment-only
+            mountPath: /deployment-only

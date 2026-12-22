@@ -193,6 +193,10 @@ cronJobEmail:
   enabled: true
   schedule: "* * * * *"
   extraPodLabels: {}
+  # -- Add additional volumes to the email cron job pod, e.g. a database CA certificate for DATASOURCES_DEFAULT_SSL_CA
+  extraVolumes: []
+  # -- Add additional volume mounts to the email cron job container
+  extraVolumeMounts: []
 
 ## Passbolt environment parameters
 

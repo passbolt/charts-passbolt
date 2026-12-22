@@ -152,7 +152,9 @@ chart and deletes the release.
 | autoscaling.maxReplicas | int | `100` | Configure autoscaling maximum replicas |
 | autoscaling.minReplicas | int | `1` | Configure autoscaling minimum replicas |
 | autoscaling.targetCPUUtilizationPercentage | int | `80` | Configure autoscaling target CPU uptilization percentage |
-| cronJobEmail | object | `{"enabled":true,"extraPodLabels":{},"schedule":"* * * * *"}` | Enable email cron |
+| cronJobEmail | object | `{"enabled":true,"extraPodLabels":{},"extraVolumeMounts":[],"extraVolumes":[],"schedule":"* * * * *"}` | Enable email cron |
+| cronJobEmail.extraVolumeMounts | list | `[]` | Add additional volume mounts to the email cron job container |
+| cronJobEmail.extraVolumes | list | `[]` | Add additional volumes to the email cron job pod, e.g. a database CA certificate for DATASOURCES_DEFAULT_SSL_CA |
 | extraVolumeMounts | list | `[]` | Add additional volume mounts, e.g. for overwriting config files |
 | extraVolumes | list | `[]` | Add additional volumes, e.g. for overwriting config files |
 | fullnameOverride | string | `""` | Value to override the whole fullName |
